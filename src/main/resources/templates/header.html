@@ -1,12 +1,10 @@
 <div th:fragment="header">
 
+    <!-- ====== CODE CŨ CỦA BẠN (GIỮ NGUYÊN) ====== -->
     <!-- NAVBAR -->
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
-
-            <a class="navbar-brand" href="/">Thuê Xe Tự  Lái</a>
+            <a class="navbar-brand fw-bold" href="/">🚗 Thuê Xe</a>
 
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
@@ -14,143 +12,354 @@
 
             <div class="collapse navbar-collapse" id="menu">
 
-
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Trang chủ</a>
+                        <a class="nav-link text-white" href="/">Trang chủ</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/available-cars">Xe</a>
+                        <a class="nav-link text-white" href="/available-cars">Xe</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="/contact">Liên hệ</a>
-                    </li>
-
-                    <!-- CHƯA ĐĂNG NHẬP -->
-
-                    <li class="nav-item" th:if="${session.user == null}">
-                        <a class="nav-link" href="/login">Đăng nhập</a>
+                        <a class="nav-link text-white" href="/contact">Liên hệ</a>
                     </li>
 
                     <li class="nav-item" th:if="${session.user == null}">
-                        <a class="nav-link" href="/register">Đăng ký</a>
+                        <a class="btn btn-outline-light btn-sm" href="/login">Đăng nhập</a>
                     </li>
 
-                    <!-- ĐÃ ĐĂNG NHẬP -->
+                    <li class="nav-item" th:if="${session.user == null}">
+                        <a class="btn btn-warning btn-sm" href="/register">Đăng ký</a>
+                    </li>
 
                     <li class="nav-item dropdown" th:if="${session.user != null}">
-
-                        <a class="nav-link dropdown-toggle"
-                           data-bs-toggle="dropdown">
-
-                            Xin chào,
-                            <span th:text="${session.user.name}"></span>
-
+                        <a class="nav-link dropdown-toggle text-white fw-bold" data-bs-toggle="dropdown">
+                            👋 <span th:text="${session.user.name}"></span>
                         </a>
 
-                        <ul class="dropdown-menu dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                            <li><a class="dropdown-item" href="/profile">👤 Hồ sơ</a></li>
+                            <li><a class="dropdown-item" href="/booking/history">📋 Lịch sử thuê</a></li>
+                            <li><a class="dropdown-item" href="/wishlist/page">❤️ Yêu thích</a></li>
+                            <li><a class="dropdown-item" href="/delivery">🚚 Giao xe</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li th:if="${session.user.role == 'ADMIN'}">
+                                <a class="dropdown-item" href="/admin/cars">🚗 Quản lý xe</a>
+                            </li>
+
+                            <li th:if="${session.user.role == 'ADMIN'}">
+                                <a class="dropdown-item" href="/admin/bookings">📊 Booking</a>
+                            </li>
+
+                            <li th:if="${session.user.role == 'ADMIN'}">
+                                <a class="dropdown-item" href="/admin/dashboard">📈 Thống kê</a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
 
                             <li>
-                                <a class="dropdown-item" href="/profile">
-                                    Hồ sơ
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="/booking/history">
-                                    Lịch sử thuê xe
-                                </a>
-                            </li>
-
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-
-                            <li class="nav-item" th:if="${session.user.role == 'ADMIN'}">
-                                <a class="nav-link" href="/admin">
-                                    🔐 Quản trị
-                                </a>
-                            </li>
-
-                            <li class="nav-item" th:if="${session.user.role == 'ADMIN'}">
-                                <a class="nav-link" href="/admin/bookings">
-                                    📋 Quản lý booking
-                                </a>
-                            </li>
-
-                            <li class="nav-item" th:if="${session.user.role == 'ADMIN'}">
-                                <a class="nav-link" href="/admin/cars">
-                                    🚗 Quản lý xe
-                                </a>
-                            </li>
-
-                            <li class="nav-item" th:if="${session.user.role == 'ADMIN'}">
-                                <a class="nav-link" href="/admin/car-rentals">
-                                    📊 Xe đang thuê
-                                </a>
-                            </li>
-
-                            <a href="/admin/dashboard">📊 Thống kê</a>
-
-                            <a href="/delivery" class="btn btn-primary">
-                                🚚 Giao xe tận nơi
-                            </a>
-
-                            <li>
-                                <a class="dropdown-item text-danger" href="/logout">
-                                    Đăng xuất
-                                </a>
+                                <a class="dropdown-item text-danger" href="/logout">🔓 Đăng xuất</a>
                             </li>
 
                         </ul>
-
                     </li>
 
                 </ul>
 
             </div>
-
         </div>
-
     </nav>
 
-
-
     <!-- BANNER -->
+    <div class="banner">
+        <div class="overlay">
+            <h1>Thuê Xe Tự Lái</h1>
+            <p>Xe mới – Giá tốt – Thuê nhanh trong 1 phút</p>
+            <a href="/available-cars" class="btn btn-warning btn-lg mt-3">Xem xe ngay</a>
+        </div>
+    </div>
 
-    <div style="
-        position:relative;
-        height:420px;
-        background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover no-repeat;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        text-align:center;
-        color:white;
-    ">
+    <!-- ====== CSS CŨ ====== -->
+    <style>
+        .banner {
+            height: 420px;
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover no-repeat;
+        }
 
-        <div>
+        .overlay {
+            height:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            background:rgba(0,0,0,0.5);
+            color:white;
+        }
+    </style>
 
-            <h1 style="font-size:55px;font-weight:bold;">
-                Thuê Xe Tự Lái
-            </h1>
+    <!-- ====== 🔥 CHAT SYSTEM (THÊM MỚI) ====== -->
 
-            <p style="font-size:18px;">
-                Xe mới – Giá tốt – Thuê nhanh trong 1 phút
-            </p>
+    <!-- 🔔 Notification -->
+    <div id="chatNotify">1</div>
 
-            <a href="/available-cars"
-               class="btn btn-warning btn-lg mt-3">
+    <!-- 💬 Button -->
+    <div id="chatToggle" onclick="toggleChat()">💬</div>
 
-                Xem xe ngay
+    <!-- 💬 Popup -->
+    <div id="chatPopup">
 
-            </a>
+        <div class="chat-header">
+            💬 Chat hỗ trợ
+            <span onclick="toggleChat()">✖</span>
+        </div>
 
+        <!-- ADMIN: USER LIST -->
+        <div id="userList"></div>
+
+        <!-- CHAT -->
+        <div id="chatBox"></div>
+
+        <div class="chat-input">
+            <input id="msg" placeholder="Nhập tin nhắn...">
+            <button onclick="send()">➤</button>
         </div>
 
     </div>
+
+    <style>
+
+        #chatToggle{
+            position:fixed;
+            bottom:20px;
+            right:20px;
+            width:55px;
+            height:55px;
+            background:#007bff;
+            color:white;
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            cursor:pointer;
+            z-index:999;
+        }
+
+        #chatNotify{
+            position:fixed;
+            bottom:85px;
+            right:20px;
+            background:red;
+            color:white;
+            width:25px;
+            height:25px;
+            border-radius:50%;
+            display:none;
+            justify-content:center;
+            align-items:center;
+            font-size:12px;
+        }
+
+        #chatPopup{
+            position:fixed;
+            bottom:90px;
+            right:20px;
+            width:330px;
+            background:white;
+            border-radius:15px;
+            display:none;
+            flex-direction:column;
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .chat-header{
+            background:#007bff;
+            color:white;
+            padding:10px;
+            display:flex;
+            justify-content:space-between;
+        }
+
+        #userList{
+            max-height:100px;
+            overflow:auto;
+            border-bottom:1px solid #ddd;
+        }
+
+        #chatBox{
+            height:300px;
+            overflow:auto;
+            padding:10px;
+            background:#f5f5f5;
+        }
+
+        .msg{display:flex;margin-bottom:8px;}
+        .user{justify-content:flex-end;}
+        .admin{justify-content:flex-start;}
+
+        .bubble{
+            padding:8px 12px;
+            border-radius:12px;
+            max-width:70%;
+        }
+
+        .user .bubble{background:#007bff;color:white;}
+        .admin .bubble{background:#e4e6eb;}
+
+        .chat-input{display:flex;border-top:1px solid #ddd;}
+        .chat-input input{flex:1;border:none;padding:10px;}
+        .chat-input button{background:#007bff;color:white;border:none;padding:10px;}
+
+    </style>
+
+    <!-- 🔥 WEBSOCKET -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+
+    <script>
+
+        let stompClient = null;
+        let open = false;
+        let currentUserId = null;
+
+        let role = "[[${session.user != null ? session.user.role : ''}]]";
+        let userId = [[${session.user != null ? session.user.id : 0}]];
+
+        console.log("ROLE =", role);
+        console.log("USER ID =", userId);
+
+        // ===== CONNECT =====
+        function connect(){
+
+            let socket = new SockJS('/ws');
+            stompClient = Stomp.over(socket);
+
+            stompClient.connect({}, function(){
+
+                console.log("✅ CONNECTED");
+
+                // USER
+                if(role !== "ADMIN"){
+
+                    stompClient.subscribe("/topic/chat/user/" + userId, function(msg){
+
+                        console.log("🔥 USER RECEIVED:", msg.body);
+
+                        let m = JSON.parse(msg.body);
+                        addMessage(m);
+                    });
+
+                    loadHistory(userId);
+                }
+
+                // ADMIN
+                if(role === "ADMIN"){
+
+                    stompClient.subscribe('/topic/chat/admin', function(msg){
+
+                        console.log("🔥 ADMIN RECEIVED:", msg.body);
+
+                        let m = JSON.parse(msg.body);
+
+                        // 🔥 FIX QUAN TRỌNG
+                        currentUserId = m.user.id;
+
+                        console.log("👉 currentUserId =", currentUserId);
+
+                        loadHistory(currentUserId);
+
+                        addMessage(m);
+                    });
+                }
+
+            });
+        }
+
+        // ===== TOGGLE =====
+        function toggleChat(){
+            open = !open;
+            let popup = document.getElementById("chatPopup");
+            popup.style.display = open ? "flex" : "none";
+        }
+
+        // ===== ADD MESSAGE =====
+        function addMessage(m){
+
+            if(document.getElementById("msg-"+m.id)) return;
+
+            let cls = m.sender === "USER" ? "user" : "admin";
+
+            let html = `
+                <div class="msg ${cls}" id="msg-${m.id}">
+                    <div class="bubble">${m.content}</div>
+                </div>
+            `;
+
+            let box = document.getElementById("chatBox");
+            box.innerHTML += html;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // ===== SEND =====
+        function send(){
+
+            let content = document.getElementById("msg").value;
+
+            if(!content.trim()) return;
+
+            if(!stompClient || !stompClient.connected){
+                alert("Chưa kết nối socket!");
+                return;
+            }
+
+            let targetUserId = role === "ADMIN" ? currentUserId : userId;
+
+            // 🔥 FIX
+            if(role === "ADMIN" && !targetUserId){
+                alert("Chưa có user để chat!");
+                return;
+            }
+
+            console.log("📤 SEND TO:", targetUserId);
+
+            stompClient.send("/app/chat",{},JSON.stringify({
+                content: content,
+                sender: role === "ADMIN" ? "ADMIN" : "USER",
+                user: {
+                    id: targetUserId
+                }
+            }));
+
+            document.getElementById("msg").value="";
+        }
+
+        // ===== LOAD HISTORY =====
+        function loadHistory(userId){
+
+            let box = document.getElementById("chatBox");
+            box.innerHTML = "";
+
+            fetch("/chat/chat/history/" + userId)
+            .then(res => res.json())
+            .then(data => {
+
+                if(!Array.isArray(data)){
+                    console.log("❌ history lỗi");
+                    return;
+                }
+
+                data.forEach(m => addMessage(m));
+                box.scrollTop = box.scrollHeight;
+            });
+        }
+
+        // INIT
+        connect();
+
+    </script>
 
 </div>

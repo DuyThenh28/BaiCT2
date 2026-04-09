@@ -31,6 +31,8 @@ import java.util.*;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.TimeZone;
+import com.thuexe.thuexetulai.service.BookingService;
+
 
 
 @Controller
@@ -43,6 +45,9 @@ public class BookingController {
 
     @Autowired
     private CarRepository carRepository;
+
+    @Autowired
+    private BookingService bookingService;
 
     @GetMapping("/booking-success")
     public String success(){
@@ -310,5 +315,7 @@ public class BookingController {
 
         return "redirect:/booking/history";
     }
+
+
 
 }

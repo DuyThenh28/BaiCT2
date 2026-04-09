@@ -4,11 +4,13 @@ import com.thuexe.thuexetulai.model.*;
 import com.thuexe.thuexetulai.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.servlet.http.HttpSession;
 import java.security.Principal;
 import java.util.List;
+import org.springframework.ui.Model;
+import org.springframework.stereotype.Controller;
 
-@RestController
+@Controller
 @RequestMapping("/wishlist")
 public class WishlistController {
 
@@ -21,12 +23,15 @@ public class WishlistController {
     @Autowired
     private UserRepository userRepo;
 
+    // ❤️ ADD
     @PostMapping("/{carId}")
-    public String add(@PathVariable Long carId, Principal principal) {
+    @ResponseBody   // 🔥 THÊM
+    public String add(@PathVariable Long carId, HttpSession session) {
 
-        if (principal == null) return "NOT_LOGIN";
+        User user = (User) session.getAttribute("user");
 
-        User user = userRepo.findByEmail(principal.getName()).orElseThrow();
+        if (user == null) return "NOT_LOGIN";
+
         Car car = carRepo.findById(carId).orElseThrow();
 
         if (wishlistRepo.findByUserAndCar(user, car).isPresent()) {
@@ -42,12 +47,15 @@ public class WishlistController {
         return "OK";
     }
 
+    // ❌ REMOVE
     @DeleteMapping("/{carId}")
-    public String remove(@PathVariable Long carId, Principal principal) {
+    @ResponseBody   // 🔥 THÊM
+    public String remove(@PathVariable Long carId, HttpSession session) {
 
-        if (principal == null) return "NOT_LOGIN";
+        User user = (User) session.getAttribute("user");
 
-        User user = userRepo.findByEmail(principal.getName()).orElseThrow();
+        if (user == null) return "NOT_LOGIN";
+
         Car car = carRepo.findById(carId).orElseThrow();
 
         wishlistRepo.deleteByUserAndCar(user, car);
@@ -55,12 +63,32 @@ public class WishlistController {
         return "OK";
     }
 
+    // 📦 LOAD (API JSON)
     @GetMapping
-    public List<Wishlist> getAll(Principal principal) {
+    @ResponseBody   // 🔥 THÊM
+    public List<Wishlist> getAll(HttpSession session) {
 
-        if (principal == null) return List.of();
+        User user = (User) session.getAttribute("user");
 
-        User user = userRepo.findByEmail(principal.getName()).orElseThrow();
+        if (user == null) return List.of();
+
         return wishlistRepo.findByUser(user);
+    }
+
+    // 🖥 PAGE HTML
+    @GetMapping("/page")
+    public String wishlistPage(HttpSession session, Model model) {
+
+        User user = (User) session.getAttribute("user");
+
+        if (user == null) {
+            return "redirect:/login";
+        }
+
+        List<Wishlist> list = wishlistRepo.findByUser(user);
+
+        model.addAttribute("list", list);
+
+        return "wishlist";
     }
 }

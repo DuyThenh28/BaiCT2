@@ -286,9 +286,9 @@
 
                         <!-- NÚT HÀNH ĐỘNG -->
                         <div class="d-grid gap-2 no-print">
-                            <button type="button" class="btn btn-contract btn-lg" id="btnOpenQrPayment">
-                                <i class="bi bi-check-circle me-1"></i> Đồng ý &amp; Đặt xe ngay
-                            </button>
+                            <a th:href="@{'/booking/' + ${car.id}}" class="btn btn-contract btn-lg">
+                                <i class="bi bi-check-circle me-1"></i> Đồng ý & Đặt xe ngay
+                            </a>
                             <a th:href="@{'/car/' + ${car.id}}" class="btn btn-outline-secondary">
                                 <i class="bi bi-arrow-left me-1"></i> Quay lại
                             </a>
@@ -349,17 +349,29 @@
             </div>
             <div class="modal-footer border-0 flex-column gap-2">
 
-                <div class="text-success fw-bold">
-                    ⏳ Đang chờ thanh toán...
+                <div class="text-warning fw-bold">
+                    ⏳ Vui lòng chuyển khoản theo QR
                 </div>
 
                 <div class="text-muted small">
-                    Hệ thống sẽ tự động xác nhận sau khi bạn chuyển khoản
+                    Sau khi chuyển khoản, vui lòng bấm "Tôi đã chuyển khoản"
                 </div>
 
                 <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">
                     Đóng
                 </button>
+
+                <form th:action="@{'/booking/create/' + ${car.id}}" method="post" class="w-100">
+
+                    <input type="hidden" name="startDate" id="hiddenStart">
+                    <input type="hidden" name="endDate" id="hiddenEnd">
+                    <input type="hidden" name="depositPercent" id="hiddenPercent">
+
+                    <button type="submit" class="btn btn-success w-100">
+                        Tôi đã chuyển khoản
+                    </button>
+
+                </form>
 
             </div>
                 <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">Quay lại chỉnh sửa</button>
@@ -493,11 +505,7 @@
         document.getElementById('qrPaymentImage').src = qrUrl;
         if (qrModal) qrModal.show();
 
-// 🔥 AUTO submit luôn (không cần bấm nút)
-        setTimeout(() => {
-            submitBookingForm();
-        }, 1000);
-    });
+
 
 
 </script>

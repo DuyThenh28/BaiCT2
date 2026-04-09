@@ -15,6 +15,7 @@ public class Wishlist {
     @ManyToOne
     private Car car;
 
+
     // getter setter
     public Long getId() { return id; }
 

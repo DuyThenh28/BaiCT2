@@ -15,6 +15,7 @@ public class BookingService {
     @Autowired
     private BookingRepository bookingRepository;
 
+
     public Double getTotalRevenue() {
         Double total = bookingRepository.getTotalRevenue();
         return total != null ? total : 0;
@@ -54,5 +55,6 @@ public class BookingService {
 
         return map;
     }
+
 
 }

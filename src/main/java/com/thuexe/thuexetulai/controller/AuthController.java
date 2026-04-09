@@ -85,7 +85,7 @@ public class AuthController {
         user.setRole(role);
 
         session.setAttribute("user", user);
-
+        System.out.println(session.getAttribute("user"));
         System.out.println("LOGIN SUCCESS: " + email + " | ROLE: " + role);
 
         // phân quyền

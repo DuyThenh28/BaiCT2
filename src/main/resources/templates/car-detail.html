@@ -62,6 +62,16 @@
         .stars span.active{
             color:gold;
         }
+
+        .heart-animate {
+    animation: pop 0.3s ease;
+    }
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
     </style>
 </head>
 
@@ -157,66 +167,85 @@
     });
 
     // 🚀 LOAD PAGE
-    window.onload = function () {
+window.onload = function () {
 
-        // ❤️ load wishlist
-        fetch("/wishlist", { credentials: "include" })
-        .then(res => res.json())
-        .then(data => {
-            data.forEach(w => {
-                if (w.car.id == carId) {
-                    liked = true;
-                    updateButton();
-                }
-            });
-        });
-
-        // ⭐ load review
-        loadReviews();
-    };
-
-    // ❤️ wishlist
-    function toggleWishlist() {
-        if (!liked) {
-            fetch("/wishlist/" + carId, {
-                method: "POST",
-                credentials: "include"
-            })
-            .then(res => res.text())
-            .then(res => {
-                if (res === "NOT_LOGIN") {
-                    alert("Bạn cần đăng nhập!");
-                    return;
-                }
+    fetch("/wishlist", { credentials: "include" })
+    .then(res => res.json())
+    .then(data => {
+        data.forEach(w => {
+            if (w.car.id == carId) {   // ✅ FIX CHUẨN
                 liked = true;
                 updateButton();
-            });
-        } else {
-            fetch("/wishlist/" + carId, {
-                method: "DELETE",
-                credentials: "include"
-            })
-            .then(() => {
-                liked = false;
-                updateButton();
-            });
-        }
-    }
+            }
+        });
+    });
 
-    // 🎨 update button
-    function updateButton() {
-        const btn = document.getElementById("wishlistBtn");
+    loadReviews(); // giữ nguyên của bạn
+};
 
-        if (liked) {
-            btn.classList.add("btn-danger");
-            btn.classList.remove("btn-outline-danger");
-            btn.innerHTML = "❤️ Đã yêu thích";
-        } else {
-            btn.classList.add("btn-outline-danger");
-            btn.classList.remove("btn-danger");
-            btn.innerHTML = "🤍 Yêu thích";
-        }
+// ❤️ TOGGLE
+function toggleWishlist() {
+
+    const btn = document.getElementById("wishlistBtn");
+
+    if (!liked) {
+
+        fetch("/wishlist/" + carId, {
+            method: "POST",
+            credentials: "include"
+        })
+        .then(res => res.text())
+        .then(res => {
+
+            if (res === "NOT_LOGIN") {
+                alert("Bạn cần đăng nhập!");
+                window.location.href = "/login";
+                return;
+            }
+
+            liked = true;
+            updateButton();
+
+            // 💥 BONUS animation
+            btn.classList.add("heart-animate");
+            setTimeout(() => btn.classList.remove("heart-animate"), 300);
+        });
+
+    } else {
+
+        fetch("/wishlist/" + carId, {
+            method: "DELETE",
+            credentials: "include"
+        })
+        .then(res => res.text())
+        .then(res => {
+
+            if (res === "NOT_LOGIN") {
+                alert("Bạn cần đăng nhập!");
+                return;
+            }
+
+            liked = false;
+            updateButton();
+        });
     }
+}
+
+// 🎨 UPDATE UI
+function updateButton() {
+
+    const btn = document.getElementById("wishlistBtn");
+
+    if (liked) {
+        btn.classList.add("btn-danger");
+        btn.classList.remove("btn-outline-danger");
+        btn.innerHTML = "❤️ Đã yêu thích";
+    } else {
+        btn.classList.add("btn-outline-danger");
+        btn.classList.remove("btn-danger");
+        btn.innerHTML = "🤍 Yêu thích";
+    }
+}
 
     // ⭐ submit review
     function submitReview() {

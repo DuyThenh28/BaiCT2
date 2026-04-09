@@ -1,10 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+<script>
+    let stompClient = null;
+    let selectedUserId = null;
+
+    function connect() {
+        let socket = new SockJS('http://localhost:8082/ws');
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, function () {
+
+            console.log("✅ ADMIN CONNECTED");
+
+            stompClient.subscribe('/topic/chat/admin', function (msg) {
+
+                console.log("🔥 ADMIN RECEIVED:", msg.body);
+
+                let m = JSON.parse(msg.body);
+
+                selectedUserId = m.user.id;
+
+                let html = `
+                    <div><b>User ${m.user.id}:</b> ${m.content}</div>
+                `;
+
+                document.getElementById("chatBox").innerHTML += html;
+            });
+        });
+    }
+
+    function send() {
+
+        let content = document.getElementById("msg").value;
+
+        if (!content.trim() || !selectedUserId) return;
+
+        stompClient.send("/app/chat", {}, JSON.stringify({
+            content: content,
+            sender: "ADMIN",
+            user: {
+                id: selectedUserId
+            }
+        }));
+
+        document.getElementById("msg").value = "";
+    }
+
+    connect();
+</script>
+
+<div>
+    <h3>Admin Chat</h3>
+    <div id="chatBox" style="height:300px; overflow:auto; border:1px solid #ccc;"></div>
+    <input id="msg">
+    <button onclick="send()">Gửi</button>
+</div>
 </body>
 </html>
